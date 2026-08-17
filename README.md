@@ -191,6 +191,7 @@ Runtime configuration is resolved in this order:
 | `page.load.timeout.seconds` | `30` | Browser page timeout |
 | `remote.url` | blank | Optional Selenium Grid URL |
 | `screenshot.on.failure` | `true` | Attach evidence on failure |
+| `block.ads` | `true` | Block known Google ad hosts in Chrome |
 
 Do not commit production credentials. Supply secrets through an approved secret manager or CI environment variables.
 

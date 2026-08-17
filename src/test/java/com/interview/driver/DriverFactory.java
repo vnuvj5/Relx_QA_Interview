@@ -17,6 +17,12 @@ import java.time.Duration;
 
 public final class DriverFactory {
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+    private static final String AD_BLOCKING_HOST_RULES =
+            "--host-resolver-rules="
+                    + "MAP *.doubleclick.net ^NOTFOUND, "
+                    + "MAP *.googlesyndication.com ^NOTFOUND, "
+                    + "MAP *.googletagservices.com ^NOTFOUND, "
+                    + "MAP adservice.google.com ^NOTFOUND";
 
     private DriverFactory() { }
 
@@ -30,6 +36,9 @@ public final class DriverFactory {
             if ("chrome".equals(browser)) {
                 ChromeOptions options = new ChromeOptions();
                 options.addArguments("--disable-notifications", "--start-maximized");
+                if (ConfigManager.getBoolean("block.ads")) {
+                    options.addArguments(AD_BLOCKING_HOST_RULES);
+                }
                 if (headless) options.addArguments("--headless=new", "--window-size=1920,1080");
                 if (remoteUrl != null && !remoteUrl.isBlank()) {
                     driver = new RemoteWebDriver(URI.create(remoteUrl).toURL(), options);
