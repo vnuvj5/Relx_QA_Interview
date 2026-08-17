@@ -9,11 +9,15 @@ public class LoginPage extends BasePage {
     private final By loginError = By.xpath("//form[@action='/login']/p");
 
     public void login(String email, String password) {
+        logger.debug("Entering customer credentials and submitting the login form");
         type(loginEmail, email);
         type(loginPassword, password);
         click(loginButton);
+        logger.debug("Customer login form submitted");
     }
 
-    public String errorMessage() { return text(loginError); }
+    public String errorMessage() {
+        logger.debug("Reading the customer login error message");
+        return text(loginError);
+    }
 }
-

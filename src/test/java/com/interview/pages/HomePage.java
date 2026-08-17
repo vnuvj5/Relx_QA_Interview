@@ -11,13 +11,29 @@ public class HomePage extends BasePage {
     private final By loggedInAs = By.xpath("//a[contains(.,'Logged in as')]");
 
     public void open() {
+        logger.debug("Opening the application home page");
         driver.get(ConfigManager.get("base.url"));
         WaitUtils.pageReady();
+        logger.debug("Application home page navigation completed");
     }
 
-    public boolean isLoaded() { return displayed(logo); }
-    public void goToLogin() { click(signupLogin); }
-    public void goToProducts() { click(products); }
-    public String loggedInUserText() { return text(loggedInAs); }
-}
+    public boolean isLoaded() {
+        logger.debug("Checking whether the home page is loaded");
+        return displayed(logo);
+    }
 
+    public void goToLogin() {
+        logger.debug("Opening the login page from the home page");
+        click(signupLogin);
+    }
+
+    public void goToProducts() {
+        logger.debug("Opening the products page from the home page");
+        click(products);
+    }
+
+    public String loggedInUserText() {
+        logger.debug("Reading the logged-in customer indicator");
+        return text(loggedInAs);
+    }
+}
